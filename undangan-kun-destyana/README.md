@@ -33,9 +33,18 @@ Supaya RSVP & ucapan tersimpan di satu tempat dan bisa dilihat semua tamu, ikuti
 `google-apps-script.js`, lalu isi `CONFIG.endpoint` dengan URL Web App-nya.
 
 ## 5. Ornamen
-Bunga, kupu-kupu, pita, tirai, dan bingkai saat ini digambar dengan kode (SVG/CSS).
-Kalau nanti punya PNG ornamen berlisensi (watercolor floral pink/burgundy), simpan di `assets/` dan
-elemen `<svg class="o deco …"><use href="#…"/></svg>` bisa diganti `<img src="assets/…png">` dengan class yang sama.
+Ornamen bunga, kupu-kupu, dan amplop sampul memakai potongan (WebP transparan) di `assets/ornamen/`,
+hasil slicing dari 3 gambar sumber di `assets/`:
+
+| Sumber | Potongan |
+|---|---|
+| `Pastel Wedding Florals Asset Sheet.png` | `lily-*`, `rose-*` (pink/blush/cream), `peony`, `hydrangea-*`, `carnation`, `orchid-*`, `blossom`, `babys-*`, `buds-*`, `leaves`, `euc-sprig`, `petal-*`, `bouquet-corner`, `bouquet-side`, `garland` |
+| `Glassy Pink Butterfly Cutout.png` | `butterfly-glass` |
+| `Elegant Blush Floral Envelope Vignette.png` | `envelope` (segel lilinnya ditimpa monogram dari `CONFIG.monogram`) |
+
+Pita, tirai, tassel, bingkai, ikon, dan **bunga matahari** tetap digambar dengan kode (SVG/CSS) dan dicampur dengan potongan di atas.
+Pakai: `<img class="o deco" src="assets/ornamen/<nama>.webp" alt="" style="left:…;top:…;width:…">`.
+Tiga PNG sumber tidak dipakai halaman, jadi tidak perlu ikut di-upload.
 
 ## 6. Hosting (gratis)
 Upload isi folder ini (`index.html` + `assets/`) ke salah satu:

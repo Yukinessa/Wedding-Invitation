@@ -9,6 +9,7 @@
 <meta property="og:title" content="The Wedding of Kun & Destyana">
 <meta property="og:description" content="Kami mengundang Anda untuk hadir di hari bahagia kami.">
 <meta property="og:image" content="assets/cover.jpg">
+<link rel="preload" as="image" href="assets/ornamen/envelope.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Amiri&display=swap" rel="stylesheet">
@@ -119,6 +120,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 a{color:inherit}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 svg.o{display:block;overflow:visible}
+/* ornamen PNG/WebP hasil slicing (assets/ornamen) — bayangan lembut ala kolase 3D */
+img.o{display:block;max-width:none;height:auto;filter:drop-shadow(0 6px 8px rgba(62,58,52,.16))}
 
 .app{position:relative;max-width:440px;margin:0 auto;min-height:100vh;background:var(--grain),var(--paper);overflow:hidden;box-shadow:0 0 60px rgba(62,58,52,.12)}
 
@@ -170,15 +173,13 @@ section{position:relative;padding:72px 24px;text-align:center}
 .cover .mono-bg{font-family:var(--script);font-size:120px;line-height:1;color:var(--matcha);opacity:.16;margin-bottom:8px;letter-spacing:-10px}
 .cover .youre{font-family:var(--script);font-size:40px;color:var(--matcha);line-height:1}
 .cover .invited{font-family:var(--caps);font-size:32px;letter-spacing:.06em;color:var(--ink);margin-top:-2px}
-.env-wrap{position:relative;width:250px;height:170px;margin:30px 0 40px}
-.envelope{position:absolute;inset:0;border-radius:6px;background:var(--noise),linear-gradient(170deg,#f9e1e4,var(--blush) 55%,#efc3ca);box-shadow:0 14px 28px rgba(62,58,52,.16);overflow:hidden}
-.envelope::before{content:"";position:absolute;inset:0;background:var(--noise),linear-gradient(180deg,#f3cbd1,#ecbac3);clip-path:polygon(0 0,100% 0,50% 62%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
-.envelope::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(255,255,255,.25),transparent);clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.env-wrap{position:relative;width:min(300px,78vw);margin:22px 0 30px}
+.env-img{width:100%;height:auto;filter:drop-shadow(0 14px 20px rgba(62,58,52,.18))}
+/* lapisan lilin menimpa glyph bawaan gambar, diisi monogram dari CONFIG */
+.env-seal{position:absolute;left:49.8%;top:51.7%;width:10.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#f4e0e1 0%,#e1bec0 55%,#d5a8ab 100%);box-shadow:inset 0 1px 2px rgba(255,255,255,.6),inset 0 -1px 2px rgba(150,80,90,.25),0 0 2px 1px rgba(224,188,190,.9);display:grid;place-items:center;font-family:var(--script);font-size:min(15px,3.9vw);line-height:1;color:#a86f76;text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(150,80,90,.25)}
+.env-wrap .sun{right:5%;bottom:31%;width:10%}
+.env-wrap .bfly{right:0;top:-16%;width:19%}
 .seal{position:absolute;left:50%;top:62%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d47f93 0%,var(--berry) 45%,#93405a 100%);box-shadow:0 3px 8px rgba(0,0,0,.22),inset 0 0 0 4px rgba(255,255,255,.12),inset 0 0 0 7px rgba(120,40,60,.25);display:grid;place-items:center;font-family:var(--script);font-size:24px;color:#f0c3cd;text-shadow:0 -1px 0 rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.2);z-index:2}
-.env-wrap .bq-l{left:-62px;bottom:-34px;width:140px}
-.env-wrap .bq-r{right:-62px;bottom:-28px;width:140px;transform:scaleX(-1)}
-.env-wrap .tassel{left:62px;top:150px;width:16px;height:70px}
-.env-wrap .bfly{left:50%;top:18px;width:36px;margin-left:-18px;z-index:3}
 .dear{font-family:var(--serif);color:var(--ink-soft);font-size:18px}
 .guest{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--matcha);margin:6px 0 10px;max-width:320px}
 .apology{font-size:12px;font-style:italic;color:var(--ink-soft);margin-bottom:24px}
@@ -232,7 +233,7 @@ main.show{opacity:1}
 .ig svg{width:13px;height:13px}
 .big-amp{font-family:var(--serif);font-size:40px;margin-top:16px;line-height:1;color:var(--matcha)}
 .wavy-shadow .bfly{left:-6px;top:-14px;width:64px}
-.wavy-shadow .bq{right:-30px;bottom:-30px;width:120px;transform:scaleX(-1)}
+.wavy-shadow .bq{right:-34px;bottom:-36px;width:136px}
 .doa{margin:56px auto 0;max-width:340px;padding:22px 26px;border-radius:60px/40px}
 .doa::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:54px/34px}
 .doa .arab{font-size:19px}
@@ -258,7 +259,7 @@ main.show{opacity:1}
 .photo.ph::after{content:"Foto";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--script);font-size:28px;color:rgba(94,125,71,.55)}
 .story-item .photo{transform:rotate(-4deg)}
 .story-item:nth-child(even) .photo{transform:rotate(4deg)}
-.story-item .dot{position:absolute;left:50%;top:50%;width:30px;margin:-15px 0 0 -15px}
+.story-item .dot{position:absolute;left:50%;top:50%;width:38px;transform:translate(-50%,-50%)}
 .final{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:center;margin-top:10px;text-align:left}
 .final h3{grid-column:1/-1;font-family:var(--script);font-weight:400;font-size:38px;color:var(--matcha);margin-bottom:-4px}
 .paper{padding:28px 18px 22px;font-family:var(--serif);font-size:12.5px;line-height:1.6;text-align:center;box-shadow:7px 8px 0 var(--paper),8px 10px 0 #e9e2d5,0 14px 24px rgba(62,58,52,.16);transform:rotate(-1.5deg)}
@@ -377,8 +378,11 @@ main.show{opacity:1}
 .closing .cphoto{width:200px;margin:20px auto 0;filter:drop-shadow(0 16px 12px rgba(62,58,52,.14))}
 .closing .cphoto.ph{display:none}
 .closing .cnames{font-family:var(--serif);font-size:30px;color:var(--matcha);margin:16px 0 110px}
-.closing .bq-l{left:-24px;bottom:42px;width:130px}
-.closing .bq-r{right:-24px;bottom:42px;width:130px;transform:scaleX(-1)}
+.closing .garland{width:260px;margin:0 auto 16px}
+.closing .bq-l{left:-28px;bottom:42px;width:140px}
+.closing .bq-r{right:-28px;bottom:42px;width:130px;transform:scaleX(-1)}
+.closing .bq-r+.sun{right:58px;bottom:96px;width:34px}
+.petal{width:26px}
 footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var(--caps);font-size:10px;letter-spacing:.16em;padding:16px;text-align:center}
 
 /* ---------- floating ---------- */
@@ -438,12 +442,10 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
     <div class="youre">You're</div>
     <div class="invited">INVITED</div>
     <div class="env-wrap">
-      <svg class="o deco bq-l" viewBox="0 0 160 120"><use href="#bouquet-sun"/></svg>
-      <div class="envelope"></div>
-      <div class="seal" data-mono></div>
-      <svg class="o deco bfly float" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>
-      <svg class="o deco tassel" viewBox="0 0 20 100" preserveAspectRatio="none"><use href="#tassel"/></svg>
-      <svg class="o deco bq-r" viewBox="0 0 160 120"><use href="#bouquet"/></svg>
+      <img class="env-img" src="assets/ornamen/envelope.webp" alt="" fetchpriority="high">
+      <div class="env-seal" data-mono></div>
+      <svg class="o deco sun" viewBox="-50 -50 100 100"><use href="#sunflower"/></svg>
+      <img class="o deco bfly float" src="assets/ornamen/butterfly-glass.webp" alt="">
     </div>
     <div class="dear">Kepada Yth.</div>
     <div class="guest" id="guest">Bapak/Ibu/Saudara/i</div>
@@ -460,8 +462,8 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
 <!-- ==================== HERO ==================== -->
 <section class="hero" id="home">
   <div class="stage">
-    <svg class="o deco" style="left:20px;top:-40px;width:120px;transform:rotate(-20deg)" viewBox="0 0 60 100"><use href="#leafy"/></svg>
-    <svg class="o deco" style="right:30px;top:-34px;width:96px;transform:rotate(25deg)" viewBox="0 0 60 100"><use href="#euc"/></svg>
+    <img class="o deco" src="assets/ornamen/leaves.webp" alt="" style="left:16px;top:-34px;width:108px;transform:rotate(-24deg)">
+    <img class="o deco" src="assets/ornamen/euc-sprig.webp" alt="" style="right:24px;top:-42px;width:92px;transform:rotate(22deg)">
     <div class="env-back"></div>
     <div class="env-flap"></div><div class="env-flap-edge"></div>
     <div class="arch"><div class="arch-in">
@@ -469,22 +471,23 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
       <div class="names"><span data-nick="groom"></span><span class="amp">&amp;</span><span data-nick="bride"></span></div>
     </div></div>
     <div class="seal" data-mono></div>
-    <svg class="o deco" style="left:250px;top:30px;width:92px;transform:rotate(15deg)" viewBox="-50 -50 100 100"><use href="#lily"/></svg>
-    <svg class="o deco" style="left:22px;top:140px;width:96px" viewBox="-50 -50 100 100"><use href="#peony"/></svg>
-    <svg class="o deco" style="left:78px;top:208px;width:52px" viewBox="-50 -50 100 100"><use href="#rose"/></svg>
-    <svg class="o deco" style="left:40px;top:222px;width:44px" viewBox="0 0 60 60"><use href="#whites"/></svg>
-    <svg class="o deco" style="left:256px;top:262px;width:86px" viewBox="-50 -50 100 100"><use href="#rose-light"/></svg>
-    <svg class="o deco" style="left:300px;top:228px;width:54px" viewBox="-50 -50 100 100"><use href="#sunflower"/></svg>
-    <svg class="o deco" style="left:300px;top:320px;width:60px;transform:rotate(30deg)" viewBox="0 0 60 100"><use href="#babys"/></svg>
-    <svg class="o deco bfly float" style="left:300px;top:160px;width:42px" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>
-    <svg class="o deco bfly float d2" style="left:340px;top:370px;width:30px" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>
-    <svg class="o deco bfly float d3" style="left:180px;top:520px;width:44px" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>
+    <img class="o deco" src="assets/ornamen/lily-pink.webp" alt="" style="left:244px;top:22px;width:106px;transform:rotate(15deg)">
+    <img class="o deco" src="assets/ornamen/hydrangea-2.webp" alt="" style="left:6px;top:118px;width:76px">
+    <img class="o deco" src="assets/ornamen/peony.webp" alt="" style="left:22px;top:146px;width:100px">
+    <img class="o deco" src="assets/ornamen/babys-white.webp" alt="" style="left:26px;top:212px;width:58px">
+    <img class="o deco" src="assets/ornamen/rose-pink.webp" alt="" style="left:82px;top:206px;width:56px">
+    <img class="o deco" src="assets/ornamen/rose-blush.webp" alt="" style="left:252px;top:258px;width:90px">
+    <svg class="o deco" style="left:304px;top:226px;width:54px" viewBox="-50 -50 100 100"><use href="#sunflower"/></svg>
+    <img class="o deco" src="assets/ornamen/babys-pink.webp" alt="" style="left:298px;top:318px;width:62px;transform:rotate(24deg)">
+    <img class="o deco bfly float" src="assets/ornamen/butterfly-glass.webp" alt="" style="left:298px;top:156px;width:48px">
+    <img class="o deco bfly float d2" src="assets/ornamen/butterfly-glass.webp" alt="" style="left:338px;top:372px;width:34px">
+    <img class="o deco bfly float d3" src="assets/ornamen/butterfly-glass.webp" alt="" style="left:176px;top:520px;width:50px">
     <svg class="o deco" style="left:28px;top:310px;width:60px;transform:rotate(-30deg)" viewBox="0 0 60 30"><use href="#key"/></svg>
     <div class="date-badge"><div class="card-blush" id="heroDate"></div></div>
     <svg class="o deco t1" viewBox="0 0 20 100" preserveAspectRatio="none"><use href="#tassel"/></svg>
-    <svg class="o deco" style="left:108px;top:356px;width:66px" viewBox="-50 -50 100 100"><use href="#rose-white"/></svg>
-    <svg class="o deco" style="left:136px;top:396px;width:40px" viewBox="-50 -50 100 100"><use href="#rose"/></svg>
-    <svg class="o deco" style="left:120px;top:420px;width:60px;transform:rotate(60deg)" viewBox="0 0 60 100"><use href="#leafy"/></svg>
+    <img class="o deco" src="assets/ornamen/leaves.webp" alt="" style="left:116px;top:414px;width:62px;transform:rotate(60deg)">
+    <img class="o deco" src="assets/ornamen/rose-cream.webp" alt="" style="left:104px;top:350px;width:72px">
+    <img class="o deco" src="assets/ornamen/rose-pink.webp" alt="" style="left:138px;top:398px;width:42px">
     <div class="mono-tile"><div class="card-sage" data-mono></div></div>
     <svg class="o deco" style="left:150px;top:500px;width:230px;opacity:.4" viewBox="0 0 200 140"><use href="#hands"/></svg>
   </div>
@@ -493,8 +496,9 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
 <!-- ==================== AYAT ==================== -->
 <section class="wash-blush" id="ayat">
   <div class="ayat-card card-paper reveal">
-    <svg class="o deco" style="right:-18px;top:-22px;width:52px" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>
-    <svg class="o deco" style="left:-22px;bottom:-26px;width:70px;transform:rotate(200deg)" viewBox="0 0 60 100"><use href="#euc"/></svg>
+    <img class="o deco" src="assets/ornamen/butterfly-glass.webp" alt="" loading="lazy" style="right:-20px;top:-26px;width:58px">
+    <img class="o deco" src="assets/ornamen/euc-sprig.webp" alt="" loading="lazy" style="left:-24px;bottom:-30px;width:64px;transform:rotate(200deg)">
+    <img class="o deco" src="assets/ornamen/buds-stem.webp" alt="" loading="lazy" style="right:-16px;bottom:-24px;width:58px;transform:rotate(-12deg)">
     <div class="arab">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <p>"Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."</p>
     <div class="src">QS. Ar-Rum : 21</div>
@@ -517,8 +521,8 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
       <div class="big-amp">&amp;</div>
       <div class="person" id="pBride"></div>
     </div></div>
-    <svg class="o deco bfly" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>
-    <svg class="o deco bq" viewBox="0 0 160 120"><use href="#bouquet"/></svg>
+    <img class="o deco bfly" src="assets/ornamen/butterfly-glass.webp" alt="" loading="lazy">
+    <img class="o deco bq" src="assets/ornamen/bouquet-side.webp" alt="" loading="lazy">
   </div>
 
   <div class="doa card-sage reveal">
@@ -532,7 +536,7 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
   <div class="story-head reveal">
     <div class="w1">Love</div><div class="w2">Story</div>
     <svg class="o deco tassel" viewBox="0 0 20 100" preserveAspectRatio="none"><use href="#tassel"/></svg>
-    <svg class="o deco rose1" viewBox="-50 -50 100 100"><use href="#peony"/></svg>
+    <img class="o deco rose1" src="assets/ornamen/peony.webp" alt="" loading="lazy">
   </div>
   <div class="story-list" id="storyList">
     <svg class="story-line" viewBox="0 0 60 1000" preserveAspectRatio="none"><path d="M30 0C44 120 16 230 30 340S44 560 30 670 16 890 30 1000" fill="none" stroke="#5E7D47" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -559,8 +563,8 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
     </div>
   </div>
   <div class="cal reveal" id="cal"></div>
-  <svg class="o deco fl-l" viewBox="0 0 160 120"><use href="#bouquet"/></svg>
-  <svg class="o deco fl-r" viewBox="0 0 160 120" style="transform:scaleX(-1)"><use href="#bouquet"/></svg>
+  <img class="o deco fl-l" src="assets/ornamen/bouquet-corner.webp" alt="" loading="lazy">
+  <img class="o deco fl-r" src="assets/ornamen/bouquet-side.webp" alt="" loading="lazy" style="transform:scaleX(-1)">
 </section>
 
 <!-- ==================== EVENTS ==================== -->
@@ -610,12 +614,16 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
 
 <!-- ==================== GALLERY ==================== -->
 <section class="wash-blush" id="gallery">
+  <img class="o deco petal float" src="assets/ornamen/petal-pink.webp" alt="" loading="lazy" style="left:18px;top:34px;transform:rotate(-20deg)">
+  <img class="o deco petal float d2" src="assets/ornamen/petal-cream.webp" alt="" loading="lazy" style="right:26px;top:58px;width:20px;transform:rotate(30deg)">
   <h2 class="script-title reveal">Our Gallery</h2>
   <div class="grid" id="grid"></div>
 </section>
 
 <!-- ==================== GIFT ==================== -->
 <section class="wash-sage" id="gift">
+  <img class="o deco petal float d3" src="assets/ornamen/petal-green.webp" alt="" loading="lazy" style="right:22px;top:40px;transform:rotate(-35deg)">
+  <img class="o deco petal float" src="assets/ornamen/petal-rose.webp" alt="" loading="lazy" style="left:24px;top:70px;width:22px;transform:rotate(15deg)">
   <h2 class="script-title reveal">Wedding Gift</h2>
   <p class="lead reveal">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
   <svg class="o linehands" style="margin:10px auto 0" viewBox="0 0 200 140"><use href="#hands"/></svg>
@@ -627,6 +635,7 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
 
 <!-- ==================== CLOSING ==================== -->
 <section class="closing wash-paper" id="closing">
+  <img class="o garland reveal" src="assets/ornamen/garland.webp" alt="" loading="lazy">
   <div class="see reveal">See You</div>
   <p class="reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.</p>
   <p class="ty reveal">Wassalamu'alaikum Wr. Wb.<br>Terima kasih</p>
@@ -634,8 +643,9 @@ footer{margin:0 -24px;background:var(--sage);color:var(--matcha);font-family:var
   <div class="cdate reveal" id="cdate"></div>
   <img class="cphoto reveal" id="cphoto" alt="">
   <div class="cnames reveal" id="cnames"></div>
-  <svg class="o deco bq-l" viewBox="0 0 160 120"><use href="#bouquet"/></svg>
-  <svg class="o deco bq-r" viewBox="0 0 160 120"><use href="#bouquet-sun"/></svg>
+  <img class="o deco bq-l" src="assets/ornamen/bouquet-corner.webp" alt="" loading="lazy">
+  <img class="o deco bq-r" src="assets/ornamen/bouquet-side.webp" alt="" loading="lazy">
+  <svg class="o deco sun" viewBox="-50 -50 100 100"><use href="#sunflower"/></svg>
   <footer>KUN &amp; DESTYANA · <span id="fyear"></span></footer>
 </section>
 
@@ -873,16 +883,17 @@ $("#pGroom").innerHTML = person(C.groom);
 $("#pBride").innerHTML = person(C.bride);
 
 /* story */
-const dots = ["rose", "rose-light", "rose-white", "peony"];
+const orn = n => `assets/ornamen/${n}.webp`;
+const dots = ["rose-pink", "rose-blush", "rose-cream", "peony"];
 $("#storyList").insertAdjacentHTML("beforeend", C.story.map((s, i) => `
   <div class="story-item reveal">
     <div class="txt"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
     ${imgOrPh(s.photo, "photo", s.title)}
-    <svg class="o dot" viewBox="-50 -50 100 100"><use href="#${dots[i % dots.length]}"/></svg>
+    <img class="o dot" src="${orn(dots[i % dots.length])}" alt="" loading="lazy">
   </div>`).join(""));
 const f = C.storyFinal;
 $("#storyFinal").innerHTML = `<h3>${esc(f.title)}</h3>
-  <div class="paper card-blush"><svg class="o deco clip" viewBox="0 0 20 50"><use href="#clip"/></svg><svg class="o deco bfly" viewBox="-50 -50 100 100"><use href="#butterfly"/></svg>${esc(f.text)}</div>
+  <div class="paper card-blush"><svg class="o deco clip" viewBox="0 0 20 50"><use href="#clip"/></svg><img class="o deco bfly" src="${orn("butterfly-glass")}" alt="" loading="lazy">${esc(f.text)}</div>
   ${imgOrPh(f.photo, "photo", f.title)}`;
 
 /* countdown */
@@ -924,7 +935,7 @@ $("#events").innerHTML = C.events.map((e, i) => `
     <div class="pl">${esc(e.place)}</div>
     <div class="ad">${esc(e.address)}</div>
     ${e.maps ? `<a class="btn sm" href="${esc(e.maps)}" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>LIHAT LOKASI</a>` : ""}
-    <svg class="o deco bq" viewBox="0 0 160 120"><use href="#bouquet"/></svg>
+    <img class="o deco bq" src="${orn(i % 2 ? "bouquet-corner" : "bouquet-side")}" alt="" loading="lazy">
   </div>`).join("");
 
 /* timeline */
